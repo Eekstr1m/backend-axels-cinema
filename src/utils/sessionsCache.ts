@@ -1,4 +1,4 @@
-import { DaySchedule, Seat, Session } from "./types.js";
+import { DaySchedule, Seat, Session } from "../types/types.js";
 
 let cachedSchedule: DaySchedule[] | null = null;
 
