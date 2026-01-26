@@ -1,0 +1,14 @@
+import mongoose from "mongoose";
+import { Seat } from "./seat.interface";
+
+export interface BookingDocument extends mongoose.Document {
+  sessionId: mongoose.Types.ObjectId;
+  movieId: mongoose.Types.ObjectId;
+  date: string;
+  bookedSeats: Seat[][];
+  time: string;
+  price: number;
+  fullName: string;
+  email: string;
+  phone: string;
+}
