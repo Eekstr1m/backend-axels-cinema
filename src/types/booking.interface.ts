@@ -7,7 +7,8 @@ export interface BookingDocument extends mongoose.Document {
   date: string;
   bookedSeats: Seat[][];
   time: string;
-  price: number;
+  pricePerSeat: number;
+  totalPrice: number;
   fullName: string;
   email: string;
   phone: string;

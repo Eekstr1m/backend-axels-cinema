@@ -9,7 +9,7 @@ const sessionSchema = new mongoose.Schema({
     required: true,
   },
   date: {
-    type: Date,
+    type: String,
     required: true,
   },
   startTime: {
@@ -18,6 +18,10 @@ const sessionSchema = new mongoose.Schema({
   },
   seats: {
     type: [[seatSchema]],
+    required: true,
+  },
+  price: {
+    type: Number,
     required: true,
   },
 });
