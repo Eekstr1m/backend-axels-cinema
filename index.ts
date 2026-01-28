@@ -1,3 +1,4 @@
+import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
 import { connectDB } from "./src/db/db.js";
@@ -6,13 +7,13 @@ import { getSessionsRoutes } from "./src/routes/sessions.routes.js";
 import { getBookingRoutes } from "./src/routes/booking.routes.js";
 
 // Server Setup
-const PORT = process.env.PORT || 3000;
+dotenv.config();
+const PORT = process.env.PORT || 3003;
 const app = express();
 
 // Cors
 const corsOptions = {
-  // origin: process.env.CORS_ORIGIN,
-  origin: "*",
+  origin: process.env.CORS_ORIGIN,
   credentials: true,
 };
 app.use(cors(corsOptions));
@@ -26,7 +27,7 @@ app.use("/sessions", getSessionsRoutes());
 app.use("/booking", getBookingRoutes());
 
 // Start Server
-app.listen(PORT, () => {
-  connectDB();
+app.listen(PORT, async () => {
+  await connectDB();
   console.log(`Cinema API Server running on PORT:${PORT}`);
 });
