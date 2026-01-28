@@ -2,6 +2,8 @@ import { Request, Response } from "express";
 import { Movie } from "../models/Movies";
 import { AddMovie } from "../types/movie.interface";
 import { RequestWithBody } from "../types/ReqResTypes";
+import { pool } from "../db/db";
+import { RowDataPacket } from "mysql2";
 
 export const getMovies = async (req: Request, res: Response) => {
   try {
@@ -9,6 +11,63 @@ export const getMovies = async (req: Request, res: Response) => {
     res.status(200).json(movies);
   } catch (error) {
     res.status(500).json({ message: "Failed to fetch movies" });
+  }
+};
+
+export const getMoviesSql = async (req: Request, res: Response) => {
+  try {
+    const [rows] = await pool.query<RowDataPacket[]>("SELECT * FROM movies");
+
+    const formattedRows = rows.map((row) => ({
+      _id: row.id,
+      title: row.title,
+      description: row.description,
+      posterUrl: row.poster_url,
+      duration: row.duration,
+      genres: row.genres,
+      releaseDate: row.release_date,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+    }));
+
+    res.status(200).json(formattedRows);
+  } catch (error) {
+    res.status(500).json({ message: "Failed to fetch movies" });
+  }
+};
+
+export const addMovieSql = async (
+  req: RequestWithBody<AddMovie>,
+  res: Response,
+) => {
+  try {
+    if (!req.body) {
+      return res.status(400).json({ message: "No movie data provided" });
+    }
+
+    const { title, description, posterUrl, duration, genres, releaseDate } =
+      req.body;
+
+    const [result]: any = await pool.query(
+      `INSERT INTO movies 
+       (title, description, poster_url, duration, genres, release_date)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [
+        title,
+        description || null,
+        posterUrl || null,
+        duration,
+        genres ? JSON.stringify(genres) : null,
+        releaseDate || null,
+      ],
+    );
+
+    res.status(201).json({
+      id: result.insertId,
+      message: "Movie created successfully",
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Failed to create movie" });
   }
 };
 

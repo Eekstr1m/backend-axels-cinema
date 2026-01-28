@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
-import { connectDB } from "./src/db/db.js";
+import { connectDB, connectMySQL } from "./src/db/db.js";
 import { getMoviesRoutes } from "./src/routes/movies.routes.js";
 import { getSessionsRoutes } from "./src/routes/sessions.routes.js";
 import { getBookingRoutes } from "./src/routes/booking.routes.js";
@@ -29,5 +29,6 @@ app.use("/booking", getBookingRoutes());
 // Start Server
 app.listen(PORT, async () => {
   await connectDB();
+  await connectMySQL();
   console.log(`Cinema API Server running on PORT:${PORT}`);
 });
